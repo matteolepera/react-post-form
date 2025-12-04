@@ -13,6 +13,7 @@ const initialDataForm = {
 function App() {
 
   const [dataForm, setDataForm] = useState(initialDataForm);
+  const [posts, setPosts] = useState([]);
 
   function UpdateForm(event) {
     const key = event.target.name;
@@ -23,14 +24,36 @@ function App() {
     setDataForm(newValue)
   }
 
+  function handleSubmit(event) {
+    event.preventDefault();
+    setPosts([...posts, dataForm]);
+    setDataForm(initialDataForm);
+  }
+
   return (
+
     <>
       <main>
         <h1 className="text-center">Blog</h1>
         <div className="container">
-          <p>Al momento non ci sono post.</p>
 
-          <form className="row g-3 mt-3">
+          {posts.length === 0 && <p>Al momento non ci sono post.</p>}
+          <div className="col-md-3">
+            {posts.map((element, index) => {
+              const classCard = element.draft ? "text-bg-success" : "text-bg-danger";
+              return (
+                <div key={index} className={`card ${classCard}`}>
+                  <div className="card-body">
+                    <h5 className="card-title">{element.title}</h5>
+                    <h6 className="card-subtitle mb-2 text-body-secondary">{element.author}</h6>
+                    <p className="card-text">{element.description}</p>
+                  </div>
+                </div>
+              )
+            }
+            )}
+          </div>
+          <form className="row g-3 mt-3" onSubmit={handleSubmit}>
             <h2>Aggiungi post:</h2>
             <div className="col-md-4">
               <label htmlFor="author" className="form-label">Autore del post:</label>
@@ -51,7 +74,7 @@ function App() {
               </div>
             </div>
             <div className="col-md-9">
-              <button className='btn btn-primary'>Aggiungi</button>
+              <button type="submit" className='btn btn-primary'>Aggiungi</button>
             </div>
           </form>
         </div >
