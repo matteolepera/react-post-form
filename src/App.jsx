@@ -8,11 +8,36 @@ function App() {
   return (
     <>
       <main>
-        <h1 className="text-center">Aggiungi nuovo post</h1>
+        <h1 className="text-center">Blog</h1>
         <div className="container">
+          <p>Al momento non ci sono post.</p>
 
-        </div>
-      </main>
+          <form className="row g-3 mt-3">
+            <h2>Aggiungi post:</h2>
+            <div className="col-md-4">
+              <label htmlFor="author" className="form-label">Autore del post:</label>
+              <input type="text" className="form-control" id="author" />
+            </div>
+            <div className="col-md-8">
+              <label htmlFor="title" className="form-label">Titolo del post:</label>
+              <input type="text" className="form-control" id="title" />
+            </div>
+            <div className="col-md-12">
+              <label htmlFor="description" className="form-label">Descrizione del post:</label>
+              <textarea className="form-control" id="description" rows="3"></textarea>
+            </div>
+            <div className="col-md-3">
+              <div className="form-check">
+                <input type='checkbox' className="form-check-input" id="draft" name="draft" />
+                <label htmlFor="draft" className="form-check-label me-3">Vuoi pubblicare adesso?</label>
+              </div>
+            </div>
+            <div className="col-md-9">
+              <button className='btn btn-primary'>Aggiungi</button>
+            </div>
+          </form>
+        </div >
+      </main >
     </>
   )
 }
